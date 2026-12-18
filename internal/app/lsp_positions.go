@@ -15,6 +15,9 @@ func (a *App) lspLines(path string) []string {
 			return slices.Clone(buf.Lines)
 		}
 	}
+	if info, err := os.Stat(path); err != nil || !info.Mode().IsRegular() {
+		return nil
+	}
 	text, err := os.ReadFile(path)
 	if err != nil {
 		return nil
